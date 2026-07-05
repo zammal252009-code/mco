@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumah Terapi Azzam Sehat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b3d2e;
+    --bg-2: #0f5c3f;
+    --ink: #F3EEE1;
+    --heading: #ff2a2a;
+    --pine: #0b3d2e;
+    --pine-2: #0f5c3f;
+    --clay: #e6b800;
+    --clay-light: #F2C18C;
+    --line: rgba(243,238,225,0.16);
+    --green-wave: #1faa6b;
+    --card: #0f5c3f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:linear-gradient(135deg, #0b3d2e 0%, #0f5c3f 50%, #0b3d2e 100%);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:.02em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,61,46,0.85);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;padding:16px 28px;max-width:1040px;margin:0 auto;}
+  .nav .brand{margin-right:auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-weight:400;font-size:1.3rem;color:var(--heading);}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--heading);transition:.3s;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--clay);}
+  .nav-links{display:flex;align-items:center;gap:24px;}
+  .nav-links a{font-size:0.88rem;font-weight:400;color:var(--heading);font-family:'Anton',sans-serif;transition:color .15s ease;}
+  .nav-links a:hover{color:var(--clay);}
+  .nav a.cta{
+    background:var(--bg-2);color:#FBF8F0;padding:10px 18px;border-radius:999px;
+    font-size:0.9rem;font-weight:400;letter-spacing:.04em;font-family:'Anton',sans-serif;
+  }
+  .nav a.cta:hover{background:var(--heading);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:90px 0 70px;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(31,170,107,0.15), transparent 45%),
+      linear-gradient(180deg, #0b3d2e 0%, #0f5c3f 100%);
+    overflow:hidden;
+  }
+  .hero .wrap{display:flex;align-items:center;gap:40px;}
+  .hero-content{flex:1;min-width:280px;}
+  .hero-img{
+    width:300px;height:300px;border-radius:50%;object-fit:cover;
+    border:3px solid var(--line);flex-shrink:0;
+  }
+  .hero .eyebrow{
+    font-size:0.78rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--clay);font-weight:600;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero .eyebrow::before{content:"";width:26px;height:1px;background:var(--clay);}
+  .hero h1{
+    font-size:clamp(2.4rem,5.5vw,4.2rem);
+    color:var(--heading);
+    max-width:780px;
+    line-height:1.05;
+  }
+  .hero h1 em{font-style:italic;color:var(--clay);}
+  .hero p.lead{
+    margin-top:22px;max-width:520px;font-size:1.08rem;color:#c7cdc4;
+  }
+  .hero .actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:600;font-size:0.92rem;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--heading);color:#fff;}
+  .btn-primary:hover{background:#a82420;transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{background:rgba(243,238,225,0.08);}
+
+  /* ABOUT STRIP */
+  .strip{
+    position:relative;
+    background:var(--bg-2);color:#EDE7D6;
+    padding:38px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .strip .wrap{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;}
+  .strip-item{flex:1;min-width:220px;}
+  .strip-item .label{font-size:0.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--clay-light);font-weight:600;margin-bottom:6px;}
+  .strip-item .val{font-size:0.98rem;color:#F4EFE2;}
+
+  /* STAMP - signature element */
+  .stamp{
+    position:absolute;right:28px;top:20px;
+    width:130px;height:130px;border:2px solid var(--ink);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-9deg);
+    opacity:0.9;
+  }
+  .stamp::before{
+    content:"";position:absolute;inset:9px;border:1px dashed var(--ink);border-radius:50%;
+  }
+  .stamp .stamp-text{
+    text-align:center;font-family:'Anton',sans-serif;color:var(--heading);
+    font-size:0.55rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.35;
+  }
+  .stamp .stamp-text b{display:block;font-size:0.85rem;letter-spacing:0;margin:1px 0;}
+  @media (max-width:640px){
+    .stamp{width:90px;height:90px;top:auto;bottom:10px;right:10px;}
+    .stamp::before{inset:6px;}
+    .stamp .stamp-text{font-size:0.4rem;letter-spacing:.04em;}
+    .stamp .stamp-text b{font-size:0.6rem;}
+  }
+
+  /* SECTIONS */
+  section{padding:80px 0;}
+  .section-head{max-width:600px;margin-bottom:48px;}
+  .section-head .eyebrow{font-size:0.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);font-weight:600;margin-bottom:12px;}
+  .section-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--heading);}
+  .section-head p{margin-top:14px;color:#c7cdc4;font-size:1.02rem;}
+
+  /* CONDITIONS GRID */
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  @media (max-width:780px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .grid{grid-template-columns:1fr;} }
+  .cell{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .cell:hover{border-color:var(--clay);transform:translateY(-2px);}
+  .cell .name{font-family:'Anton',sans-serif;font-weight:400;font-size:1.15rem;color:var(--heading);}
+  .cell .price{font-size:0.95rem;color:var(--clay);font-weight:600;}
+
+  /* CONTACT */
+  .contact{
+    background:var(--bg-2);color:#EDE7D6;border-radius:24px;border:1px solid var(--line);
+    padding:56px 44px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+  }
+  .contact h2{color:var(--heading);font-size:clamp(1.6rem,3.2vw,2.2rem);max-width:420px;}
+  .contact p{color:#cfd6cd;margin-top:10px;max-width:420px;}
+  .contact .btn-primary{background:var(--bg-2);color:var(--ink);font-weight:700;border:2px solid var(--line);}
+  .contact .btn-primary:hover{background:#0d4e35;}
+
+  footer{padding:36px 0 50px;color:#8a9089;font-size:0.85rem;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  .note{
+    margin-top:14px;font-size:0.82rem;color:#8a9089;
+  }
+
+  /* EDUKASI */
+  .edu-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  @media (max-width:900px){ .edu-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px 22px;
+  }
+  .edu-num{
+    font-family:'Anton',sans-serif;font-weight:400;font-size:1.1rem;color:var(--heading);
+    margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);
+  }
+  .edu-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .edu-list li{
+    font-size:0.92rem;color:#c7cdc4;padding-left:16px;position:relative;
+  }
+  .edu-list li::before{
+    content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--clay);
+  }
+  .edu-body{font-size:0.92rem;color:#c7cdc4;}
+  .edu-quote{
+    margin-top:32px;border-left:3px solid var(--clay);padding:6px 0 6px 24px;
+  }
+  .edu-quote p{
+    font-family:'Work Sans', sans-serif;font-weight:400;font-size:1rem;color:var(--ink);
+    max-width:760px;line-height:1.6;font-style:italic;
+  }
+
+  @media (max-width:768px){
+    .hero{padding:60px 0 50px;}
+    .hero .wrap{flex-direction:column;text-align:center;}
+    .hero-content{display:flex;flex-direction:column;align-items:center;}
+    .hero .actions{justify-content:center;}
+    .hero-img{width:200px;height:200px;}
+    .hero h1{max-width:100%;}
+    .hero p.lead{max-width:100%;}
+
+    .brand{font-size:1rem;}
+    .hamburger{display:flex;}
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;background:rgba(11,61,46,0.97);
+      padding:16px 20px;gap:12px;border-bottom:1px solid var(--line);
+    }
+    .nav-links a{font-size:0.9rem;padding:6px 0;}
+    .nav-links .cta{text-align:center;margin-top:4px;}
+    .nav-links.open{display:flex;}
+    .nav{position:relative;padding:12px 16px;}
+
+    .strip{padding:28px 0 60px;}
+    .strip .wrap{gap:20px;}
+
+    section{padding:50px 0;}
+    .section-head{text-align:center;margin-left:auto;margin-right:auto;}
+
+    .contact{padding:36px 24px;flex-direction:column;text-align:center;}
+    .contact h2{max-width:100%;}
+    .contact p{max-width:100%;}
+
+    footer .wrap{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">RUMAH TERAPI AZZAM SEHAT</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#">Home</a>
+      <a href="#edukasi">Layanan Terapi</a>
+      <a href="#tarif">Tarif Layanan</a>
+      <a class="cta" href="#kontak">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow">Terapi cedera &middot; terdaftar Dinkes</div>
+      <h1>RUMAH TERAPI AZZAM SEHAT</h1>
+      <p class="lead">Layanan terapi untuk berbagai kasus cedera otot, sendi,tulang belakang dan Berbagai Cedera Olahraga — ditangani langsung oleh terapis berpengalaman dan terdaftar resmi.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/6285930606699" target="_blank" rel="noopener">Buat jadwal terapi</a>
+        <a class="btn btn-ghost" href="#tarif">Lihat tarif layanan</a>
+      </div>
+    </div>
+    <img class="hero-img" src="image.jpeg" alt="Rumah Terapi Azzam Sehat">
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="strip-item">
+      <div class="label">Terapis</div>
+      <div class="val">Effendi, A.Md, AIFM0-P — STPT No. 503/2403/3/STPT/V/DPMPTSP/2024</div>
+    </div>
+    <div class="strip-item">
+      <div class="label">Alamat</div>
+      <div class="val">Dusun Serang No.86, RT.012/RW.006, Mekarjaya, Kec. Purwasari, Karawang, Jawa Barat, Indonesia</div>
+    </div>
+    <div class="strip-item">
+      <div class="label">WhatsApp</div>
+      <div class="val">0858-8040-6699</div>
+    </div>
+  </div>
+  <div class="stamp">
+    <div class="stamp-text">Terapis Resmi<b>Effendi, AMd, AIFM0-P</b>STPT Dinkes</div>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+<section id="edukasi">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Tempat Layanan Terapi</div>
+      <h2>Berbagai Kasus Cedera</h2>
+      <p>Cedera adalah kerusakan atau gangguan pada jaringan tubuh akibat benturan, gerakan yang salah, penggunaan berlebihan, atau kecelakaan. Cedera dapat terjadi pada otot, sendi, ligamen, tendon, tulang, maupun saraf sehingga menimbulkan nyeri dan mengganggu fungsi tubuh.</p>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-num">Penyebab</div>
+        <ul class="edu-list">
+          <li>Terjatuh atau terbentur</li>
+          <li>Mengangkat beban dengan teknik yang salah</li>
+          <li>Aktivitas olahraga</li>
+          <li>Gerakan berulang dalam pekerjaan</li>
+          <li>Kecelakaan lalu lintas atau kecelakaan kerja</li>
+        </ul>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-num">Contoh yang sering terjadi</div>
+        <ul class="edu-list">
+          <li>Keseleo (cedera ligamen)</li>
+          <li>Terkilir atau cedera otot</li>
+          <li>Cedera tendon</li>
+          <li>Nyeri punggung bawah</li>
+          <li>Cedera lutut atau bahu</li>
+          <li>Patah tulang</li>
+          <li>Cedera saraf</li>
+        </ul>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-num">Gejala</div>
+        <ul class="edu-list">
+          <li>Nyeri</li>
+          <li>Bengkak</li>
+          <li>Memar</li>
+          <li>Kaku atau sulit digerakkan</li>
+          <li>Kelemahan pada bagian tubuh yang cedera</li>
+        </ul>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-num">Penanganan</div>
+        <p class="edu-body">Penanganan cedera bergantung pada jenis dan tingkat keparahannya. Cedera ringan sering ditangani dengan istirahat, kompres dingin, balut, dan elevasi (metode RICE), sedangkan cedera yang lebih berat memerlukan pemeriksaan tenaga medis serta rehabilitasi seperti fisioterapi atau kinesioterapi agar fungsi tubuh kembali optimal.</p>
+      </div>
+    </div>
+
+    <div class="edu-quote">
+      <p>"Cedera adalah kondisi ketika otot, sendi, ligamen, tendon, tulang, atau saraf mengalami kerusakan sehingga menyebabkan nyeri, keterbatasan gerak, dan penurunan fungsi tubuh. Dengan penanganan yang tepat, sebagian besar cedera dapat pulih dan aktivitas dapat kembali normal."</p>
+    </div>
+  </div>
+</section>
+
+<section id="tarif">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Tarif layanan terapi</div>
+      <h2>Biaya Terapi Sesuai</h2>
+      <p>Setiap kasus cedera ditangani dengan pendekatan yang berbeda — berikut tarif untuk masing-masing jenis cedera yang biasa kami tangani.</p>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="name">Cedera Leher</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera Bahu</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera Siku</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera Pergelangan Tangan</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera Punggung</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera LBP</div><div class="price">Rp 250.000</div></div>
+      <div class="cell"><div class="name">Cedera HNP</div><div class="price">Rp 250.000</div></div>
+      <div class="cell"><div class="name">Cedera Periformis</div><div class="price">Rp 200.000</div></div>
+      <div class="cell"><div class="name">Cedera Hamstring</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera Lutut</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera Ankle</div><div class="price">Rp 150.000</div></div>
+      <div class="cell"><div class="name">Cedera Panggul</div><div class="price">Rp 200.000</div></div>
+    </div>
+    <p class="note">*Tarif dibaca dari catatan tulisan tangan — mohon konfirmasi ulang ke saya jika ada nominal atau nama cedera yang kurang tepat.</p>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Silakan Konfirmasi Jadwal Untuk Pennganan Terapi</h2>
+        <p>Kirim pesan ke WhatsApp untuk konsultasi singkat dan atur jadwal terapi di tempat kami.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/6285880406699" target="_blank" rel="noopener">Chat 0858-8040-6699</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Rumah Terapi Azzam Sehat</div>
+    <div>Mekarjaya, Kec. Purwasari, Kab. Karawang — Jawa Barat</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+</body>
+</html>
